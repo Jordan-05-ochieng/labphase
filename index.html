@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarty Pants</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <nav class="w-full bg-white dark:bg-gray-800 shadow-md py-4 px-6 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+        <div class="flex items-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600 dark:text-indigo-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-2xl font-bold text-gray-800 dark:text-white">Smarty Pants</span>
+        </div>
+        <div class="flex items-center space-x-4 w-full sm:w-auto">
+            <button id="add-question-btn" class="bg-indigo-500 text-white font-bold py-2 px-4 rounded-full shadow-lg transition duration-300 ease-in-out hover:bg-indigo-600">
+                Add Questions
+            </button>
+            <div class="relative flex-grow">
+                <input type="text" placeholder="Search categories..." class="w-full pl-10 pr-4 py-2 rounded-full bg-gray-100 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 search-input">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+            <button id="theme-toggle" class="bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200 py-2 px-4 rounded-full shadow-lg transition duration-300 ease-in-out">
+                ☀️ Light / 🌙 Dark
+            </button>
+        </div>
+    </nav>
+
+    <div id="quiz-app" class="quiz-container text-center flex-grow flex flex-col justify-center">
+        <div id="category-screen">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Choose Your Challenge</h1>
+            <p class="text-gray-600 mb-8">Select a topic to test your knowledge.</p>
+            <div id="category-buttons" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            </div>
+        </div>
+
+        <div id="add-question-screen" class="hidden text-left">
+            <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center">Add a New Question</h1>
+            <form id="add-question-form" class="space-y-4">
+                <div>
+                    <label for="question-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Question:</label>
+                    <textarea id="question-input" rows="3" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Type your question here..." required></textarea>
+                </div>
+                <div>
+                    <label for="option1-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Option 1:</label>
+                    <input type="text" id="option1-input" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="option2-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Option 2:</label>
+                    <input type="text" id="option2-input" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="option3-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Option 3:</label>
+                    <input type="text" id="option3-input" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="option4-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Option 4:</label>
+                    <input type="text" id="option4-input" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="correct-answer-input" class="block text-gray-700 dark:text-gray-300 font-bold mb-2">Correct Answer (must match one of the options):</label>
+                    <input type="text" id="correct-answer-input" class="w-full p-3 rounded-lg border border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                </div>
+                <div id="add-question-message" class="text-sm font-semibold"></div>
+                <div class="flex justify-between items-center space-x-4">
+                    <button type="submit" class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300">
+                        Add Question
+                    </button>
+                    <button type="button" id="back-to-categories-btn" class="flex-1 bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
+                        Back to Categories
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <h2 id="topic-heading" class="text-3xl font-bold text-indigo-600 mb-6"></h2>
+            <div id="progress-container" class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                <div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-between items-center text-sm font-medium text-gray-600 mb-4">
+                <span id="question-counter"></span>
+                <div id="timer" class="timer text-gray-800">15</div>
+                <span id="score">Score: 0</span>
+            </div>
+            <p id="question-text" class="text-2xl font-semibold text-gray-800 mb-6 min-h-[84px]"></p>
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+            <button id="next-btn" class="mt-8 w-full bg-gray-300 text-gray-500 font-bold py-3 px-6 rounded-lg cursor-not-allowed" disabled>
+                Next Question
+            </button>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Quiz Completed!</h1>
+            <p class="text-xl text-gray-600 mb-6">Your final score is:</p>
+            <p id="final-score" class="text-6xl font-bold text-indigo-600 mb-2"></p>
+            <p id="high-score-display" class="text-lg text-green-600 font-semibold mb-8"></p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <button id="restart-btn" class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300">
+                    Choose New Category
+                </button>
+                <button id="review-btn" class="flex-1 bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">
+                    Review Answers
+                </button>
+            </div>
+        </div>
+        
+        <div id="review-screen" class="hidden text-left">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Review Your Answers</h1>
+            <div id="review-content" class="space-y-6">
+            </div>
+            <button id="back-to-results-btn" class="mt-8 w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300">
+                Back to Results
+            </button>
+        </div>
+    </div>
+
+    <footer class="w-full bg-white dark:bg-gray-800 text-center py-4 text-gray-600 dark:text-gray-400">
+        <p>&copy; 2024 Smarty Pants. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.7.58/build/Tone.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
